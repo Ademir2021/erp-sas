@@ -31,12 +31,12 @@ export default function BannerForm() {
 
       {/* Conteúdo sobre o banner */}
       <div className="absolute inset-0 flex items-center">
-        <div className="px-6 mt-1 text-gray-900 md:px-12 lg:px-20">
+        <div className="px-6 mt-1 text-gray-300 md:px-12 lg:px-20">
           <h1 className="text-2xl font-bold md:text-4xl lg:text-5xl">
             Tecnologia para vc ou sua empresa
           </h1>
 
-          <p className="mt-1 max-w-xl text-gray-900 text-sm md:text-lg">
+          <p className="mt-1 max-w-xl text-white text-sm md:text-lg">
             Os melhores produtos vc so encontra aqui.
           </p>
 
