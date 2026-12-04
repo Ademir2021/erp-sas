@@ -6,20 +6,20 @@ import { MsgMethodPay } from "../Sale/helpers/MsgMethodPay";
 type Props = {
   item: TItem;
   responseImages: TResponseImages[];
-  buyNow:Function
-  addToCart:Function
-  amount:number
-  setAmount:Dispatch<number>
-  sucess:string
+  buyNow: Function
+  addToCart: Function
+  amount: number
+  setAmount: Dispatch<number>
+  sucess: string
 };
 
 export default function CheckoutStorePage({
-    item,
-    responseImages,
-    buyNow,
-    addToCart,
-    amount,
-    setAmount,
+  item,
+  responseImages,
+  buyNow,
+  addToCart,
+  amount,
+  setAmount,
   sucess }: Props) {
 
   const router = useRouter();
@@ -50,9 +50,14 @@ export default function CheckoutStorePage({
       <main className="min-h-screen bg-gray-300 text-gray-900 py-8 px-4">
         <div className="max-w-6xl mx-auto">
           {/* Título */}
-          <h1 className="text-2xl font-semibold mb-6">
-            Finalizar compra - Barras: {item.barCode}
-          </h1>
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold text-gray-800">
+              Finalizar Compra
+            </h1>
+            <p className="mt-1 text-sm text-gray-500">
+              Produto — Código de barras: <span className="font-medium text-gray-700">{item.barCode}</span>
+            </p>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* PRODUTO */}
             <div className="lg:col-span-2 bg-white rounded-lg shadow-sm p-6">
@@ -174,7 +179,7 @@ export default function CheckoutStorePage({
               >
                 Adicionar ao carrinho
               </button>
-              {sucess && <MsgMethodPay msg={amount + " " + sucess}/>}
+              {sucess && <MsgMethodPay msg={amount + " " + sucess} />}
               {/* SEGURANÇA */}
               <div className="mt-6 text-sm text-gray-500">
                 <p className="mb-2">🔒 Compra segura</p>
