@@ -15,6 +15,7 @@ import { globalStyles_form, globalStylesTitle, globalStylesToggle } from '../Glo
 import CashForm from './CashForm';
 import PaypalCheckout from "../PaypalCheckout";
 import { userAuth } from '@/app/lib/userAuth';
+import CloseForm from '../CloseForm';
 
 type Props = {
     children: TSale
@@ -167,10 +168,10 @@ export default function SaleForm({
                         })}
                     </span>
                 </div>
-                        <button onClick={() => setHelp(!help)}
-                        className="flex-1 text-end font-bold text-blue-400 hover:text-blue-300 cursor-pointer">
-                            Ajuda !
-                        </button>
+                <button onClick={() => setHelp(!help)}
+                    className="flex-1 text-end font-bold text-blue-400 hover:text-blue-300 cursor-pointer">
+                    Ajuda !
+                </button>
             </div>
 
             {operationSale.id === 5 && <ItemsSaleList
@@ -383,64 +384,72 @@ export default function SaleForm({
                 msg={msg}
                 handleAmount={handleAmount}
             />
-            {help && <div className="bg-zinc-900 text-gray-200 rounded-xl p-5 shadow-lg border border-zinc-700 max-w-3xl">
-                <div className="flex justify-end">
-                    <button
-                        onClick={() => setHelp(false)}
-                        className="text-gray-400 cursor-pointer hover:text-gray-300"
-                    >x</button>
+            {/* Help do checkout */}
+            {help && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 mt-12">
+                    {/* Modal */}
+                    <div className="relative w-full max-w-2xl bg-zinc-900 text-gray-200 rounded-xl p-5 shadow-2xl border border-zinc-700">
+                        <CloseForm
+                            setCloseForm={() =>
+                                setHelp((prev => !prev))}
+                        />
+                        <h2 className="text-xl font-bold text-blue-400 mb-4 flex items-center gap-2">
+                            📋 Help do Checkout
+                        </h2>
+
+                        <div className="space-y-3 text-sm md:text-base">
+
+                            <div className="flex items-start gap-2">
+                                <span className="text-yellow-400 font-bold">⌨️ F5</span>
+                                <span>Limpar tela.</span>
+                            </div>
+
+                            <div className="flex items-start gap-2">
+                                <span>📦</span>
+                                <span>
+                                    No campo <strong>Itens</strong>, informe a descrição,
+                                    código ou código de barras do produto.
+                                </span>
+                            </div>
+
+                            <div className="flex items-start gap-2">
+                                <span>🔢</span>
+                                <span>
+                                    Para vender múltiplas unidades, utilize o formato:
+                                    <strong className="text-green-400"> Quantidade * Item</strong>
+                                    <span className="ml-1">(Ex.: 3*Mouse)</span>
+                                </span>
+                            </div>
+
+                            <div className="flex items-start gap-2">
+                                <span>💰</span>
+                                <span>
+                                    Utilize a operação
+                                    <strong className="text-blue-400"> Comprar + </strong>
+                                    e selecione a forma de pagamento para finalizar a venda.
+                                </span>
+                            </div>
+
+                            <div className="flex items-start gap-2">
+                                <span>🛠️</span>
+                                <span>
+                                    Em caso de dúvidas, entre em contato com o suporte técnico.
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div className="mt-5 pt-4 border-t border-zinc-700">
+                            <span className="text-gray-400">Operador:</span>
+                            <span className="ml-2 font-semibold text-yellow-400">
+                                {person?.name || "Não definido"}
+                            </span>
+                        </div>
+
+                    </div>
                 </div>
-                <h2 className="text-xl font-bold text-blue-400 mb-4 flex items-center gap-2">
-                    📋 Help do Checkout
-                </h2>
-
-                <div className="space-y-3 text-sm md:text-base">
-                    <div className="flex items-start gap-2">
-                        <span className="text-yellow-400 font-bold">⌨️ F5</span>
-                        <span>Limpar tela.</span>
-                    </div>
-
-                    <div className="flex items-start gap-2">
-                        <span>📦</span>
-                        <span>
-                            No campo <strong>Itens</strong>, informe a descrição,
-                            código ou código de barras do produto.
-                        </span>
-                    </div>
-
-                    <div className="flex items-start gap-2">
-                        <span>🔢</span>
-                        <span>
-                            Para vender múltiplas unidades, utilize o formato:
-                            <strong className="text-green-400"> Quantidade * Item</strong>
-                            <span className="ml-1">(Ex.: 3*Mouse)</span>
-                        </span>
-                    </div>
-
-                    <div className="flex items-start gap-2">
-                        <span>💰</span>
-                        <span>
-                            Utilize a operação
-                            <strong className="text-blue-400"> Comprar + </strong>
-                            e selecione a forma de pagamento para finalizar a venda.
-                        </span>
-                    </div>
-
-                    <div className="flex items-start gap-2">
-                        <span>🛠️</span>
-                        <span>
-                            Em caso de dúvidas, entre em contato com o suporte técnico.
-                        </span>
-                    </div>
-                </div>
-
-                <div className="mt-5 pt-4 border-t border-zinc-700">
-                    <span className="text-gray-400">Operador:</span>
-                    <span className="ml-2 font-semibold text-yellow-400">
-                        {person?.name || "Não definido"}
-                    </span>
-                </div>
-            </div>}
+            )}
+            {/* Fim Help */}
         </div>
     </>
 }
