@@ -7,6 +7,7 @@ import { globalStyles_login_btn, globalStyles_login_div, globalStyles_login_div_
 import { userAuth } from '@/app/lib/userAuth';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import DisabledVisibleIcon from '@mui/icons-material/DisabledVisible';
+import EyePass from './EyePass';
 
 type Props = {
   children: TUser
@@ -119,26 +120,10 @@ export default function RegisterLoginForm({
             {step === 3 && (
               <>
                 <label>Senha</label>
-                <div className="relative w-full">
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-3.5 translate-y-1/2
-                     text-blue-400 hover:text-blue-600
-                     transition-colors cursor-pointer">
-                    {showPassword ? (
-                      <VisibilityIcon
-                        fontSize="small"
-                        titleAccess="Visualizar senha"
-                      />
-                    ) : (
-                      <DisabledVisibleIcon
-                        fontSize="small"
-                        titleAccess="Ocultar senha"
-                      />
-                    )}
-                  </button>
-                </div>
+               <EyePass
+               setShowPassword={setShowPassword}
+               showPassword={showPassword}
+               />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   name="password"

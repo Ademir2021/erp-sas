@@ -436,16 +436,13 @@ export default function SaleForm({
                                     Em caso de dúvidas, entre em contato com o suporte técnico.
                                 </span>
                             </div>
-
                         </div>
-
                         <div className="mt-5 pt-4 border-t border-zinc-700">
                             <span className="text-gray-400">Operador:</span>
                             <span className="ml-2 font-semibold text-yellow-400">
                                 {person?.name || "Não definido"}
                             </span>
                         </div>
-
                     </div>
                 </div>
             )}
