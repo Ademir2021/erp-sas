@@ -3,7 +3,7 @@
 import PerfilComponents from "@/app/components/PerfilComponents";
 import { userAuth } from "@/app/lib/userAuth"
 import { TUser, UserRole } from "@/app/models/TUser";
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
 import { useState } from "react";
 
 export default function Perfil() {

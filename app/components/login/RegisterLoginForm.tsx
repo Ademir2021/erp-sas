@@ -5,8 +5,6 @@ import Link from "next/link"
 import { useState } from "react"
 import { globalStyles_login_btn, globalStyles_login_div, globalStyles_login_div_hight, globalStyles_login_div_left, globalStyles_login_input, globalStyles_login_main } from '../GlobalStyles';
 import { userAuth } from '@/app/lib/userAuth';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import DisabledVisibleIcon from '@mui/icons-material/DisabledVisible';
 import EyePass from './EyePass';
 
 type Props = {

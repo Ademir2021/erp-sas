@@ -44,8 +44,6 @@ export async function PUT(request: Request) {
   const userUpdate: TUser = await request.json()
   const token = await loadToken()
 
-  console.log(userUpdate)
-
   if (!userUpdate.login || !userUpdate.password) {
     return NextResponse.json(
       { error: 'Favor preencher todos os campos.' },

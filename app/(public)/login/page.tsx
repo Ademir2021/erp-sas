@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { TLogin, TUser, UserRole } from '../../models/TUser'
+import { TLogin } from '../../models/TUser'
 import LoginForm from '../../components/login/LoginForm'
 import { signIn } from "next-auth/react"
 
@@ -86,12 +86,49 @@ export default function LoginPage() {
     }
   }
 
+
+
+  async function recoverUser(e: Event) {
+    e.preventDefault()
+
+    const { login: userLogin } = login as any;
+    const recoverUser = {
+      login: userLogin
+    };
+
+    setLoading(true)
+    setMsg("")
+
+    try {
+
+      const res = await fetch('/api/recover', {
+        method: 'POST',
+        body: JSON.stringify(recoverUser),
+      });
+
+      if (!res.ok) {
+        const resp = await res.json()
+        setMsg(`${resp.error}, status:${res.status}`)
+        return
+      };
+
+      router.push('/login')
+      setMsg('Usuário recuperado com sucesso')
+      router.refresh()
+    } catch {
+      setMsg(`Erro na API.`);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return <>
     <LoginForm
       handleLogin={!signIn_ || handleLogin}
       handleChange={handleChange}
       error={error as any}
       msg={msg}
+      recoverUser={recoverUser}
     >
       {login}
     </LoginForm>
