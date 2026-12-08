@@ -9,6 +9,7 @@ import { signIn } from "next-auth/react"
 export default function LoginPage() {
 
   const router = useRouter()
+  const [flagRecover, setFlagRecover] = useState(false)
   const [error, setError] = useState('')
   const [msg, setMsg] = useState('')
   const [, setLoading] = useState(false);
@@ -45,8 +46,6 @@ export default function LoginPage() {
         setMsg(`${res.ok}: Seu acesso iniciará em 5 segundos`)
       setTimeout(() => {
         window.location.assign('/dashboard');
-        // router.push('/dashboard')
-        // router.refresh()
       }, 3000)
 
     } catch {
@@ -86,10 +85,15 @@ export default function LoginPage() {
     }
   }
 
-
-
   async function recoverUser(e: Event) {
     e.preventDefault()
+
+    if (flagRecover != false) {
+      setMsg(`Senha recuperada,
+        Verifique sua caixa de correio`)
+      setTimeout(() => { setMsg('') }, 3000)
+      return
+    }
 
     const { login: userLogin } = login as any;
     const recoverUser = {
@@ -114,6 +118,7 @@ export default function LoginPage() {
 
       router.push('/login')
       setMsg('Usuário recuperado com sucesso')
+      setFlagRecover(true)
       router.refresh()
     } catch {
       setMsg(`Erro na API.`);

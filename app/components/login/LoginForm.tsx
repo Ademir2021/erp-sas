@@ -84,6 +84,9 @@ export default function LoginForm({
                 {error || msg}
               </p>
             )}
+            {error && <p 
+            className="text-sm text-center text-blue-700"
+            >{msg}</p>}
             {!showRecover && <button type="submit" className={`${globalStyles_login_btn}`}>
               Entrar
             </button>}
